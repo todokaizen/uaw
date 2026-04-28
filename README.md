@@ -6,32 +6,39 @@ The agent reads written files. Conversation is secondary. If a conflict exists, 
 
 ## What's here
 
-- `templates/` — per-project template set. Copy into a project root as `uaw/` to onboard a new project.
+- `templates/workflows/` — per-project template tree. Bootstrap copies this into a project's root, producing `<project>/workflows/uaw/` and `<project>/workflows/specs/`.
 - `Unambiguous-Agentic-Workflow-v3.docx` — canonical specification (v3).
 
-## Setup
-
-To initialize a new project under UAW:
+## Project layout (after bootstrap)
 
 ```
-cp -R templates/ your-project/uaw/
+<project>/
+  CLAUDE.md                ← project-root entry: imports @workflows/uaw/CLAUDE.md
+                              (plus any active workflow layers via @-imports)
+  AGENTS.md                ← Codex entry: imports @workflows/uaw/AGENTS.md
+  workflows/
+    uaw/
+      CLAUDE.md            ← UAW operating contract
+      AGENTS.md            ← @CLAUDE.md
+      resume.md            ← current state
+      decisions.md         ← append-only decisions
+      README.md            ← per-project notes
+      archive/             ← dated resume snapshots
+    specs/                 ← spec files (shared across active workflow layers)
+      spec-template.md
 ```
 
-Your project will have:
+## Bootstrap (forthcoming)
 
-```
-your-project/
-  uaw/
-    CLAUDE.md          ← agent operating contract — read first on every session
-    resume.md          ← current state — the one file to read on return
-    decisions.md       ← append-only architectural decisions
-    specs/             ← spec files for non-exploratory work
-      spec-template.md ← copy and rename per spec
-    archive/           ← dated resume.md copies from prior sessions
-    README.md          ← per-project setup guide
-```
+A `bootstrap.sh` script will:
 
-See `templates/README.md` for the full setup procedure (Linear status configuration, first-run instructions, agent read order, session end protocol).
+1. Detect existing `workflows/` (idempotent — preserve existing state).
+2. Recursively copy `templates/workflows/` into the project root.
+3. Add `@workflows/uaw/CLAUDE.md` to project-root `CLAUDE.md` (creating the file if absent, merging via marker block if present).
+4. Same for `AGENTS.md`.
+5. Print next steps.
+
+Until the script exists, manual setup is `cp -R templates/workflows /path/to/project/` plus the project-root CLAUDE.md/AGENTS.md import lines.
 
 ## Core ideas
 
@@ -42,16 +49,16 @@ See `templates/README.md` for the full setup procedure (Linear status configurat
 
 ## Versioning
 
-`templates/` is the v3 template set. The `.docx` is a v3 snapshot. Major template revisions become v4, v5 in-tree (with the prior version archived under `templates-vN/` if needed).
+`templates/workflows/` is the v3 template set. The `.docx` is a v3 snapshot. Major template revisions become v4, v5 in-tree.
 
 ## Known extensions
 
-- [tf-devflow](https://github.com/todokaizen/tf-devflow) — multi-project governance, decision rubrics, three-check spec review, and solo-operator discipline layered on top of UAW.
+- [tf-devflow](https://github.com/todokaizen/tf-devflow) — multi-project governance, decision rubrics, three-check spec review, and solo-operator discipline layered on top of UAW. Adds `workflows/tf-devflow/` when activated.
 
 ## Known orchestrator bindings
 
-A binding adapts UAW (and any extension) to a specific agent orchestrator (the system that schedules agent runs, manages approvals, etc.):
+A binding adapts UAW (and any extension) to a specific agent orchestrator:
 
-- [tf-paperclip](https://github.com/todokaizen/tf-paperclip) — binding of tf-devflow on top of [Paperclip](https://github.com/paperclipai/paperclip).
+- [tf-paperclip](https://github.com/todokaizen/tf-paperclip) — binding of tf-devflow on top of [Paperclip](https://github.com/paperclipai/paperclip). Adds `workflows/tf-paperclip/` when activated.
 
-Other workflows can fork this foundation: replace `templates/` with a different operating contract while keeping the layered extension/binding pattern.
+Other workflows can fork this foundation: replace `templates/workflows/uaw/` with a different operating contract while keeping the layered extension/binding pattern.

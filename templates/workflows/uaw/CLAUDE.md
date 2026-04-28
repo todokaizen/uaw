@@ -9,9 +9,9 @@ If conflict exists, written files win.
 
 ## Authority Order
 
-1. Spec file — authority of intent and scope
-2. decisions.md — authority of durable architectural decisions
-3. resume.md — authority of current project and session state
+1. Spec file (in `workflows/specs/`) — authority of intent and scope
+2. `workflows/uaw/decisions.md` — authority of durable architectural decisions
+3. `workflows/uaw/resume.md` — authority of current project and session state
 4. Linear — authority of task status and issue backlog
 5. Conversation — lowest authority
 
@@ -21,9 +21,9 @@ If conflict exists, written files win.
 
 Before any implementation:
 
-1. Read `resume.md`
-2. Read `decisions.md`
-3. Read the active spec referenced in resume.md (if any)
+1. Read `workflows/uaw/resume.md`
+2. Read `workflows/uaw/decisions.md`
+3. Read the active spec referenced in resume.md (in `workflows/specs/`), if any
 4. Check Linear for new issues or priority changes
 5. Report current project state and active task
 6. Begin at the Next Action stated in resume.md
@@ -35,8 +35,8 @@ If resume.md has no Resume Point yet, ask what to work on.
 ## During Execution
 
 - Operate only on the stated task
-- Update `resume.md` incrementally as you work
-- Record decisions in `decisions.md` immediately when architecture changes
+- Update `workflows/uaw/resume.md` incrementally as you work
+- Record decisions in `workflows/uaw/decisions.md` immediately when architecture changes
 - Update Linear task status at each transition
 - Do not broaden task scope beyond what is written
 - Do not silently refactor unrelated files
@@ -47,9 +47,9 @@ If resume.md has no Resume Point yet, ask what to work on.
 ## Session End — Do This Before Stopping
 
 1. Ensure Linear is updated with current task state
-2. Copy current `resume.md` to `archive/resume-YYYY-MM-DD.md`
-3. Write fresh `resume.md` with current project state and resume point
-4. Update `decisions.md` if any decisions were made during this session
+2. Copy `workflows/uaw/resume.md` to `workflows/uaw/archive/resume-YYYY-MM-DD.md`
+3. Write fresh `workflows/uaw/resume.md` with current project state and resume point
+4. Update `workflows/uaw/decisions.md` if any decisions were made during this session
 
 ---
 
@@ -66,7 +66,7 @@ IDEA → SPEC → TODO → IN PROGRESS → BLOCKED → REVIEW → DONE
 
 ## Spec Rule
 
-Every task that is not exploratory must have a spec in `specs/` before execution begins.
+Every task that is not exploratory must have a spec in `workflows/specs/` before execution begins.
 Exploratory tasks may skip the SPEC status.
 
 ---
@@ -86,12 +86,22 @@ Exploratory tasks may skip the SPEC status.
 
 ```
 project-root/
-  CLAUDE.md            ← this file
-  resume.md            ← current state — read first on every session
-  decisions.md         ← append-only decisions — read second
-  specs/               ← spec files for non-exploratory work
-  archive/             ← dated resume.md copies from prior sessions
+  CLAUDE.md                    ← project-root entry point: chains @workflows/uaw/CLAUDE.md
+                                  (and other active workflow layers via @-imports)
+  AGENTS.md                    ← Codex equivalent: chains @workflows/uaw/AGENTS.md
+  workflows/
+    uaw/
+      CLAUDE.md                ← this file (UAW operating contract)
+      AGENTS.md                ← @CLAUDE.md import
+      resume.md                ← current state — read first on every session
+      decisions.md             ← append-only decisions — read second
+      README.md                ← per-project setup notes
+      archive/                 ← dated resume.md copies from prior sessions
+    specs/                     ← spec files for non-exploratory work (shared across layers)
+      spec-template.md
 ```
+
+If TF-Devflow or TF-Paperclip layers are active, they add their own `workflows/<layer>/CLAUDE.md` addendum, imported from project-root CLAUDE.md alongside this file.
 
 ---
 
