@@ -2,6 +2,7 @@
 
 Date: {{YYYY-MM-DD}}
 Status: {{draft / accepted / superseded}}
+Governance Baseline: {{version manifest paths or "not applicable"}}
 
 ## Objective
 

@@ -7,7 +7,8 @@ The agent reads written files. Conversation is secondary. If a conflict exists, 
 ## What's here
 
 - `templates/workflows/` — per-project template tree. Bootstrap copies this into a project's root, producing `<project>/workflows/uaw/` and `<project>/workflows/specs/`.
-- `Unambiguous-Agentic-Workflow-v3.docx` — canonical specification (v3.1).
+- `Unambiguous-Agentic-Workflow-v3.docx` — canonical specification (v3.1.0).
+- `VERSION` — canonical SemVer release identifier (`3.1.0`).
 
 ## Project layout (after bootstrap)
 
@@ -22,6 +23,7 @@ The agent reads written files. Conversation is secondary. If a conflict exists, 
       AGENTS.md            ← complete Codex operating contract
       resume.md            ← current state
       decisions.md         ← append-only decisions
+      version.json         ← installed release and exact source revision
       README.md            ← per-project notes
       archive/             ← dated resume snapshots
     specs/                 ← spec files (shared across active workflow layers)
@@ -36,7 +38,8 @@ The `bootstrap.sh` script will:
 2. Recursively copy `templates/workflows/` into the project root.
 3. Add `@workflows/uaw/CLAUDE.md` to project-root `CLAUDE.md`.
 4. Insert or refresh a complete UAW managed block in project-root `AGENTS.md` while preserving user-authored content.
-5. Print next steps.
+5. Write deterministic release provenance to `workflows/uaw/version.json`.
+6. Print next steps.
 
 Run it from the target project root with `bash /path/to/uaw/bootstrap.sh`.
 
@@ -49,7 +52,11 @@ Run it from the target project root with `bash /path/to/uaw/bootstrap.sh`.
 
 ## Versioning
 
-`templates/workflows/` is the v3.1 template set. The `.docx` is the v3.1 contract. Major contract revisions become v4, v5 in-tree.
+`VERSION` follows SemVer and the matching annotated Git tag uses `vX.Y.Z`.
+The v3.1.0 document and templates correspond to release `3.1.0`. Bootstrap writes
+the semantic version, exact source commit, and dirty state into the installed
+`workflows/uaw/version.json`; projects should commit that file and record
+adoption or upgrades in `workflows/uaw/decisions.md`.
 
 ## Known extensions
 

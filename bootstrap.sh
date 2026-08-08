@@ -12,6 +12,8 @@ SCRIPT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
 TEMPLATES_DIR="${SCRIPT_DIR}/templates/workflows"
 PROJECT_ROOT="$(pwd)"
 MANAGED_BLOCK_TOOL="${SCRIPT_DIR}/scripts/update-managed-block.py"
+VERSION_MANIFEST_TOOL="${SCRIPT_DIR}/scripts/write-version-manifest.py"
+VERSION_FILE="${SCRIPT_DIR}/VERSION"
 
 if ! command -v rsync >/dev/null 2>&1; then
     echo "Error: rsync is required" >&2
@@ -25,6 +27,11 @@ fi
 
 if [[ ! -f "${MANAGED_BLOCK_TOOL}" ]]; then
     echo "Error: managed-block tool not found at ${MANAGED_BLOCK_TOOL}" >&2
+    exit 1
+fi
+
+if [[ ! -f "${VERSION_MANIFEST_TOOL}" || ! -f "${VERSION_FILE}" ]]; then
+    echo "Error: version metadata tooling is incomplete" >&2
     exit 1
 fi
 
@@ -58,6 +65,12 @@ install_if_missing \
     "${PROJECT_ROOT}/workflows/uaw/decisions.md"
 mkdir -p "${PROJECT_ROOT}/workflows/uaw/archive"
 touch "${PROJECT_ROOT}/workflows/uaw/archive/.gitkeep"
+python3 "${VERSION_MANIFEST_TOOL}" \
+    --file "${PROJECT_ROOT}/workflows/uaw/version.json" \
+    --workflow "uaw" \
+    --version-file "${VERSION_FILE}" \
+    --source-dir "${SCRIPT_DIR}"
+echo "  refreshed workflows/uaw/version.json"
 
 add_import() {
     local root_file="$1"

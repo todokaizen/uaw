@@ -8,6 +8,7 @@ This directory holds UAW state for this project. The agent reads these files at 
 - `AGENTS.md` — complete Codex operating contract copied into a managed root block.
 - `resume.md` — current project state and resume point. **The one file to read on return.**
 - `decisions.md` — append-only architectural decisions. Never edit past entries.
+- `version.json` — generated UAW release, exact source commit, and dirty state.
 - `archive/` — dated resume.md snapshots from prior sessions.
 
 Specs live one level up at `workflows/specs/`, shared across workflow layers.

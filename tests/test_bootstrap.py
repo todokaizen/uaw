@@ -1,5 +1,6 @@
 from __future__ import annotations
 
+import json
 from pathlib import Path
 import subprocess
 import tempfile
@@ -27,6 +28,7 @@ class BootstrapTests(unittest.TestCase):
             subprocess.run(["bash", str(BOOTSTRAP)], cwd=project, check=True, capture_output=True, text=True)
 
             agents = (project / "AGENTS.md").read_text(encoding="utf-8")
+            version = json.loads((project / "workflows/uaw/version.json").read_text(encoding="utf-8"))
             self.assertEqual(agents.count("<!-- BEGIN UAW MANAGED -->"), 1)
             self.assertEqual(agents.count("<!-- END UAW MANAGED -->"), 1)
             self.assertIn("Keep this.", agents)
@@ -34,6 +36,11 @@ class BootstrapTests(unittest.TestCase):
             self.assertEqual(resume.read_text(encoding="utf-8"), "project-owned resume\n")
             self.assertEqual(decisions.read_text(encoding="utf-8"), "project-owned decisions\n")
             self.assertEqual(archive.read_text(encoding="utf-8"), "snapshot\n")
+            self.assertEqual(version["manifest_schema_version"], 1)
+            self.assertEqual(version["workflow"], "uaw")
+            self.assertEqual(version["version"], "3.1.0")
+            self.assertRegex(version["source_commit"], r"^[0-9a-f]{40}$")
+            self.assertIsInstance(version["source_dirty"], bool)
 
 
 if __name__ == "__main__":
