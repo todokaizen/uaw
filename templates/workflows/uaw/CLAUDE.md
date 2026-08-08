@@ -9,11 +9,12 @@ If conflict exists, written files win.
 
 ## Authority Order
 
-1. Spec file (in `workflows/specs/`) — authority of intent and scope
+1. Accepted active spec (in `workflows/specs/`) — authority of intent and scope
 2. `workflows/uaw/decisions.md` — authority of durable architectural decisions
 3. `workflows/uaw/resume.md` — authority of current project and session state
-4. Linear — authority of task status and issue backlog
-5. Conversation — lowest authority
+4. `workflows/tf-devflow/task-ledger.md` when TF-Devflow is installed; otherwise the configured backlog when used, or active-task status in resume.md — authority of task execution status
+5. Configured backlog such as Linear — synchronized oversight when TF-Devflow is active
+6. Conversation — lowest authority
 
 ---
 
@@ -24,7 +25,7 @@ Before any implementation:
 1. Read `workflows/uaw/resume.md`
 2. Read `workflows/uaw/decisions.md`
 3. Read the active spec referenced in resume.md (in `workflows/specs/`), if any
-4. Check Linear for new issues or priority changes
+4. Read the TF-Devflow task ledger when installed; otherwise check the configured backlog
 5. Report current project state and active task
 6. Begin at the Next Action stated in resume.md
 
@@ -37,7 +38,7 @@ If resume.md has no Resume Point yet, ask what to work on.
 - Operate only on the stated task
 - Update `workflows/uaw/resume.md` incrementally as you work
 - Record decisions in `workflows/uaw/decisions.md` immediately when architecture changes
-- Update Linear task status at each transition
+- Synchronize the configured backlog at each transition when one is in use
 - Do not broaden task scope beyond what is written
 - Do not silently refactor unrelated files
 - Do not change dependencies without recording a decision
@@ -46,21 +47,23 @@ If resume.md has no Resume Point yet, ask what to work on.
 
 ## Session End — Do This Before Stopping
 
-1. Ensure Linear is updated with current task state
-2. Copy `workflows/uaw/resume.md` to `workflows/uaw/archive/resume-YYYY-MM-DD.md`
+1. Synchronize the configured backlog with current task state when one is in use
+2. Copy `workflows/uaw/resume.md` to `workflows/uaw/archive/resume-YYYY-MM-DD-HHMMSS.md`
 3. Write fresh `workflows/uaw/resume.md` with current project state and resume point
 4. Update `workflows/uaw/decisions.md` if any decisions were made during this session
 
 ---
 
-## Task Statuses (Linear)
+## Task Statuses
 
-IDEA → SPEC → TODO → IN PROGRESS → BLOCKED → REVIEW → DONE
+IDEA → SPEC → TODO → IN PROGRESS → REVIEW → DONE
+
+`BLOCKED` is an exceptional branch from an active state. After explicit unblocking, return to the prior active state.
 
 - Do not begin execution before a task is IN PROGRESS
-- Do not mark REVIEW without proof (test output, screenshot, CLI result, or review pass)
+- Do not mark REVIEW or DONE without passing proof (test output, screenshot, CLI result, or review pass)
 - Do not mark DONE without completing the session end steps above
-- If blocked, record why in resume.md and Linear, then stop
+- A blocked verification requires BLOCKED; record why in resume.md and the configured backlog, then stop
 
 ---
 
@@ -88,11 +91,11 @@ Exploratory tasks may skip the SPEC status.
 project-root/
   CLAUDE.md                    ← project-root entry point: chains @workflows/uaw/CLAUDE.md
                                   (and other active workflow layers via @-imports)
-  AGENTS.md                    ← Codex equivalent: chains @workflows/uaw/AGENTS.md
+  AGENTS.md                    ← Codex entry point with managed UAW instructions
   workflows/
     uaw/
       CLAUDE.md                ← this file (UAW operating contract)
-      AGENTS.md                ← @CLAUDE.md import
+      AGENTS.md                ← complete Codex operating contract
       resume.md                ← current state — read first on every session
       decisions.md             ← append-only decisions — read second
       README.md                ← per-project setup notes

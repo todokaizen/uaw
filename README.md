@@ -7,7 +7,7 @@ The agent reads written files. Conversation is secondary. If a conflict exists, 
 ## What's here
 
 - `templates/workflows/` — per-project template tree. Bootstrap copies this into a project's root, producing `<project>/workflows/uaw/` and `<project>/workflows/specs/`.
-- `Unambiguous-Agentic-Workflow-v3.docx` — canonical specification (v3).
+- `Unambiguous-Agentic-Workflow-v3.docx` — canonical specification (v3.1).
 
 ## Project layout (after bootstrap)
 
@@ -15,11 +15,11 @@ The agent reads written files. Conversation is secondary. If a conflict exists, 
 <project>/
   CLAUDE.md                ← project-root entry: imports @workflows/uaw/CLAUDE.md
                               (plus any active workflow layers via @-imports)
-  AGENTS.md                ← Codex entry: imports @workflows/uaw/AGENTS.md
+  AGENTS.md                ← Codex entry: contains a managed UAW instruction block
   workflows/
     uaw/
       CLAUDE.md            ← UAW operating contract
-      AGENTS.md            ← @CLAUDE.md
+      AGENTS.md            ← complete Codex operating contract
       resume.md            ← current state
       decisions.md         ← append-only decisions
       README.md            ← per-project notes
@@ -28,17 +28,17 @@ The agent reads written files. Conversation is secondary. If a conflict exists, 
       spec-template.md
 ```
 
-## Bootstrap (forthcoming)
+## Bootstrap
 
-A `bootstrap.sh` script will:
+The `bootstrap.sh` script will:
 
 1. Detect existing `workflows/` (idempotent — preserve existing state).
 2. Recursively copy `templates/workflows/` into the project root.
-3. Add `@workflows/uaw/CLAUDE.md` to project-root `CLAUDE.md` (creating the file if absent, merging via marker block if present).
-4. Same for `AGENTS.md`.
+3. Add `@workflows/uaw/CLAUDE.md` to project-root `CLAUDE.md`.
+4. Insert or refresh a complete UAW managed block in project-root `AGENTS.md` while preserving user-authored content.
 5. Print next steps.
 
-Until the script exists, manual setup is `cp -R templates/workflows /path/to/project/` plus the project-root CLAUDE.md/AGENTS.md import lines.
+Run it from the target project root with `bash /path/to/uaw/bootstrap.sh`.
 
 ## Core ideas
 
@@ -49,7 +49,7 @@ Until the script exists, manual setup is `cp -R templates/workflows /path/to/pro
 
 ## Versioning
 
-`templates/workflows/` is the v3 template set. The `.docx` is a v3 snapshot. Major template revisions become v4, v5 in-tree.
+`templates/workflows/` is the v3.1 template set. The `.docx` is the v3.1 contract. Major contract revisions become v4, v5 in-tree.
 
 ## Known extensions
 

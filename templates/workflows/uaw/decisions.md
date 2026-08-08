@@ -14,8 +14,6 @@ Rationale: [why this over alternatives]
 Consequence: [what changes as a result]
 Supersedes: [previous decision title, if any]
 
-To supersede a decision:
-1. Add (SUPERSEDED) to the old entry's title
-2. Add "Superseded by: [New Decision Title]" at the end of the old entry
-3. Do NOT delete or edit the original entry
+To supersede a decision, append a new entry whose `Supersedes` field names the
+old decision. Do not delete, annotate, or edit the original entry.
 -->

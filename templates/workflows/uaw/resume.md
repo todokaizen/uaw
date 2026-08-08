@@ -2,7 +2,7 @@
 
 ## Project State
 
-Phase: {{exploratory / structural / production}}
+Phase: {{exploratory / structural / production / durable knowledge}}
 Objective: {{what this project is trying to achieve}}
 Active Specs: {{list with file paths, or "none"}}
 Completion: {{what remains before project goal is met}}
@@ -15,7 +15,7 @@ Updated: {{YYYY-MM-DD}}
 
 ### Active Task
 
-{{task name, Linear ID, status, and done condition}}
+{{task name, task/backlog ID if used, status, and done condition}}
 
 ### Stopped At
 

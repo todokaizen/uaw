@@ -3,15 +3,15 @@
 #
 # Usage: cd /path/to/project && bash /path/to/uaw/bootstrap.sh
 #
-# Idempotent: re-running preserves existing workflows/uaw/ state files
-# (resume.md, decisions.md, archive snapshots) and only adds @-imports
-# to project-root CLAUDE.md / AGENTS.md if not already present.
+# Idempotent: re-running preserves existing workflows/uaw/ state files while
+# refreshing generated contracts and managed root instruction blocks.
 
 set -euo pipefail
 
 SCRIPT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
 TEMPLATES_DIR="${SCRIPT_DIR}/templates/workflows"
 PROJECT_ROOT="$(pwd)"
+MANAGED_BLOCK_TOOL="${SCRIPT_DIR}/scripts/update-managed-block.py"
 
 if ! command -v rsync >/dev/null 2>&1; then
     echo "Error: rsync is required" >&2
@@ -23,12 +23,41 @@ if [[ ! -d "${TEMPLATES_DIR}" ]]; then
     exit 1
 fi
 
+if [[ ! -f "${MANAGED_BLOCK_TOOL}" ]]; then
+    echo "Error: managed-block tool not found at ${MANAGED_BLOCK_TOOL}" >&2
+    exit 1
+fi
+
 echo "Installing UAW into ${PROJECT_ROOT}"
 
-# --ignore-existing preserves resume.md, decisions.md, and any archive
-# snapshots from a prior install. New files (CLAUDE.md, README.md,
-# spec-template.md, AGENTS.md) are added; existing state is untouched.
-rsync -a --ignore-existing "${TEMPLATES_DIR}/" "${PROJECT_ROOT}/workflows/"
+# Refresh generated contracts while preserving project-owned state.
+rsync -a \
+    --exclude "uaw/resume.md" \
+    --exclude "uaw/decisions.md" \
+    --exclude "uaw/archive/" \
+    "${TEMPLATES_DIR}/" "${PROJECT_ROOT}/workflows/"
+
+install_if_missing() {
+    local src="$1"
+    local dest="$2"
+
+    if [[ ! -f "${dest}" ]]; then
+        mkdir -p "$(dirname "${dest}")"
+        cp "${src}" "${dest}"
+        echo "  created ${dest#"${PROJECT_ROOT}"/}"
+    else
+        echo "  preserved existing ${dest#"${PROJECT_ROOT}"/}"
+    fi
+}
+
+install_if_missing \
+    "${TEMPLATES_DIR}/uaw/resume.md" \
+    "${PROJECT_ROOT}/workflows/uaw/resume.md"
+install_if_missing \
+    "${TEMPLATES_DIR}/uaw/decisions.md" \
+    "${PROJECT_ROOT}/workflows/uaw/decisions.md"
+mkdir -p "${PROJECT_ROOT}/workflows/uaw/archive"
+touch "${PROJECT_ROOT}/workflows/uaw/archive/.gitkeep"
 
 add_import() {
     local root_file="$1"
@@ -50,7 +79,12 @@ add_import() {
 }
 
 add_import "${PROJECT_ROOT}/CLAUDE.md" "@workflows/uaw/CLAUDE.md"
-add_import "${PROJECT_ROOT}/AGENTS.md" "@workflows/uaw/AGENTS.md"
+python3 "${MANAGED_BLOCK_TOOL}" \
+    --file "${PROJECT_ROOT}/AGENTS.md" \
+    --name "UAW" \
+    --content "${PROJECT_ROOT}/workflows/uaw/AGENTS.md" \
+    --legacy-line "@workflows/uaw/AGENTS.md"
+echo "  refreshed UAW managed block in AGENTS.md"
 
 echo ""
 echo "UAW installed."

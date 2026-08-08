@@ -5,7 +5,7 @@ This directory holds UAW state for this project. The agent reads these files at 
 ## Files
 
 - `CLAUDE.md` — operating contract the agent follows. Imported from project-root CLAUDE.md via `@workflows/uaw/CLAUDE.md`.
-- `AGENTS.md` — Codex equivalent (`@CLAUDE.md`).
+- `AGENTS.md` — complete Codex operating contract copied into a managed root block.
 - `resume.md` — current project state and resume point. **The one file to read on return.**
 - `decisions.md` — append-only architectural decisions. Never edit past entries.
 - `archive/` — dated resume.md snapshots from prior sessions.
@@ -18,7 +18,7 @@ Specs live one level up at `workflows/specs/`, shared across workflow layers.
 2. Delete the placeholder text in each field.
 3. The agent will maintain `resume.md` and `decisions.md` from this point forward.
 
-## Linear Setup (if used as the backlog)
+## Linear Setup (optional backlog/oversight integration)
 
 Configure your Linear project with these statuses in order:
 
@@ -37,13 +37,13 @@ On every session start, the agent reads:
 1. `workflows/uaw/resume.md`
 2. `workflows/uaw/decisions.md`
 3. Active spec at `workflows/specs/{name}.md` (if referenced in resume)
-4. Linear for new issues or priority changes
+4. TF-Devflow task ledger when installed; otherwise the configured backlog
 
 ## Session End
 
 On every session end, the agent:
 
-1. Updates Linear with current task state
-2. Copies `workflows/uaw/resume.md` to `workflows/uaw/archive/resume-YYYY-MM-DD.md`
+1. Synchronizes the configured backlog when one is in use
+2. Copies `workflows/uaw/resume.md` to `workflows/uaw/archive/resume-YYYY-MM-DD-HHMMSS.md`
 3. Writes fresh `workflows/uaw/resume.md` with current state
 4. Updates `workflows/uaw/decisions.md` if any decisions were made
