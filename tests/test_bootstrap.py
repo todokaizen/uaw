@@ -38,7 +38,7 @@ class BootstrapTests(unittest.TestCase):
             self.assertEqual(archive.read_text(encoding="utf-8"), "snapshot\n")
             self.assertEqual(version["manifest_schema_version"], 1)
             self.assertEqual(version["workflow"], "uaw")
-            self.assertEqual(version["version"], "3.1.0")
+            self.assertEqual(version["version"], "3.2.0")
             self.assertRegex(version["source_commit"], r"^[0-9a-f]{40}$")
             self.assertIsInstance(version["source_dirty"], bool)
 
