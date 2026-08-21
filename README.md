@@ -7,8 +7,8 @@ The agent reads written files. Conversation is secondary. If a conflict exists, 
 ## What's here
 
 - `templates/workflows/` — per-project template tree. Bootstrap copies this into a project's root, producing `<project>/workflows/uaw/` and `<project>/workflows/specs/`.
-- `Unambiguous-Agentic-Workflow-v3.docx` — canonical specification (v3.1.0).
-- `VERSION` — canonical SemVer release identifier (`3.1.0`).
+- `Unambiguous-Agentic-Workflow-v3.docx` — canonical specification (v3.2.0).
+- `VERSION` — canonical SemVer release identifier (`3.2.0`).
 
 ## Project layout (after bootstrap)
 
@@ -53,7 +53,7 @@ Run it from the target project root with `bash /path/to/uaw/bootstrap.sh`.
 ## Versioning
 
 `VERSION` follows SemVer and the matching annotated Git tag uses `vX.Y.Z`.
-The v3.1.0 document and templates correspond to release `3.1.0`. Bootstrap writes
+The v3.2.0 document and templates correspond to release `3.2.0`. Bootstrap writes
 the semantic version, exact source commit, and dirty state into the installed
 `workflows/uaw/version.json`; projects should commit that file and record
 adoption or upgrades in `workflows/uaw/decisions.md`.
