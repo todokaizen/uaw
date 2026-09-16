@@ -70,3 +70,14 @@ A binding adapts UAW (and any extension) to a specific agent orchestrator:
 - [tf-paperclip](https://github.com/todokaizen/tf-paperclip) — binding of tf-devflow on top of [Paperclip](https://github.com/paperclipai/paperclip). Adds `workflows/tf-paperclip/` when activated.
 
 Other workflows can fork this foundation: replace `templates/workflows/uaw/` with a different operating contract while keeping the layered extension/binding pattern.
+
+## 1.0.1 Lane companion patch
+
+The generated AGENTS/CLAUDE operating contracts in `templates/workflows/uaw/`
+are the normative 1.0.1 execution amendment to the retained 1.0.0 DOCX baseline.
+They preserve user authority, delegate schema-2 artifact rules exclusively to
+TF-Devflow, and use checkpoint resume and outcome continuation. The DOCX remains
+the unchanged 1.0.0 historical specification; it is not a claim of 1.0.1 behavior.
+Historical 3.x labels are not supported Lane compatibility declarations.
+Existing TF projects must use the paired TF migration preview/apply, not run
+UAW bootstrap over a live legacy installation. No installed manifest is relabeled.

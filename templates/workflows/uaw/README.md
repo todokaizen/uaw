@@ -48,3 +48,8 @@ On every session end, the agent:
 2. Copies `workflows/uaw/resume.md` to `workflows/uaw/archive/resume-YYYY-MM-DD-HHMMSS.md`
 3. Writes fresh `workflows/uaw/resume.md` with current state
 4. Updates `workflows/uaw/decisions.md` if any decisions were made
+
+With TF schema 2, use only TF Lane artifact gates. Update resume at meaningful
+checkpoints and archive at material handoffs/transitions/decisions. New explicit
+user directions can amend earlier scope; record attribution. The active generated
+contracts contain the 1.0.1 amendment to UAW's historical phase guidance.
